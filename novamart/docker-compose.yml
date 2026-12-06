@@ -1,0 +1,25 @@
+version: '3.9'
+
+# NOTE: Due to Docker Desktop Windows issues with paths containing spaces,
+# use build-docker.ps1 to build and run, or run manually:
+#
+#   robocopy server C:\nm_build /E /XD node_modules /XF seed.js /NFL /NDL /NJH
+#   copy server\.env C:\nm_build\.env
+#   docker build -t novamart-api C:\nm_build
+#   docker run -d --name novamart-api -p 5000:5000 --env-file C:\nm_build\.env novamart-api
+
+services:
+  api:
+    image: novamart-api          # built via build-docker.ps1
+    container_name: novamart-api
+    ports:
+      - '5000:5000'
+    env_file:
+      - C:/nm_build/.env
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:5000/api/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
