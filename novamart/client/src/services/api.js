@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+// In dev: Vite proxy handles /api → localhost:5000
+// In production (Render static site): uses the full backend URL
+const baseURL = import.meta.env.VITE_API_URL || '/api';
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL,
   headers: { 'Content-Type': 'application/json' },
 });
 
